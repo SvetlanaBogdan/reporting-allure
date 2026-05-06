@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.12.0'
+}
+
+group = 'ru.netology'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+def allureVersion = '2.27.0'
+def selenideVersion = '6.19.1'
+def junitVersion = '5.10.2'
+def lombokVersion = '1.18.30'
+def fakerVersion = '1.0.2'
+
+dependencies {
+    // JUnit 5 — тестовый фреймворк
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+
+    // Selenide — для UI-автотестов
+    testImplementation "com.codeborne:selenide:${selenideVersion}"
+
+    // Allure + Selenide — чтобы в отчёт попадали шаги, скриншоты и page source
+    testImplementation "io.qameta.allure:allure-selenide:${allureVersion}"
+
+    // Faker — для генерации тестовых данных
+    testImplementation "com.github.javafaker:javafaker:${fakerVersion}"
+
+    // Lombok — чтобы не писать вручную getters, constructors и т.д.
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+}
+
+allure {
+    version = allureVersion
+}
+
+test {
+    useJUnitPlatform()
+
+    systemProperty 'selenide.headless', System.getProperty('selenide.headless')
+}
